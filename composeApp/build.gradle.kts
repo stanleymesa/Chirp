@@ -8,6 +8,8 @@ kotlin {
         androidMain.dependencies {
             implementation(compose.preview)
             implementation(libs.androidx.activity.compose)
+
+            implementation(libs.koin.android)
         }
         commonMain.dependencies {
             implementation(projects.core.data)
@@ -22,6 +24,8 @@ kotlin {
             implementation(projects.feature.chat.domain)
             implementation(projects.feature.chat.presentation)
             implementation(projects.feature.chat.database)
+
+            implementation(libs.jetbrains.compose.navigation)
 
             implementation(compose.runtime)
             implementation(compose.foundation)

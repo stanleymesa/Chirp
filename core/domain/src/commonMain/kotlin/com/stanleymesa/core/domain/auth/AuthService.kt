@@ -1,0 +1,26 @@
+package com.stanleymesa.core.domain.auth
+
+import com.stanleymesa.core.domain.util.DataError
+import com.stanleymesa.core.domain.util.EmptyResult
+import com.stanleymesa.core.domain.util.Result
+
+interface AuthService {
+    suspend fun login(
+        email: String,
+        password: String,
+    ): Result<AuthInfo, DataError.Remote>
+
+    suspend fun register(
+        email: String,
+        username: String,
+        password: String
+    ): EmptyResult<DataError.Remote>
+
+    suspend fun resendVerificationEmail(
+        email: String
+    ): EmptyResult<DataError.Remote>
+
+    suspend fun verifyEmail(
+        token: String
+    ): EmptyResult<DataError.Remote>
+}
