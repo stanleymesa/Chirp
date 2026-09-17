@@ -39,12 +39,14 @@ import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun EmailVerificationRoot(
-    viewModel: EmailVerificationViewModel = koinViewModel()
+    viewModel: EmailVerificationViewModel = koinViewModel(),
+    onLoginClick: () -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
 
     EmailVerificationScreen(
         state = state,
+        onLoginClick = onLoginClick,
         onAction = viewModel::onAction
     )
 }
@@ -52,6 +54,7 @@ fun EmailVerificationRoot(
 @Composable
 fun EmailVerificationScreen(
     state: EmailVerificationState,
+    onLoginClick: () -> Unit,
     onAction: (EmailVerificationAction) -> Unit,
 ) {
     ChirpAdaptiveResultLayout {
@@ -73,7 +76,7 @@ fun EmailVerificationScreen(
                         ChirpButton(
                             text = stringResource(Res.string.login),
                             onClick = {
-                                onAction(EmailVerificationAction.OnLoginClick)
+                                onLoginClick.invoke()
                             },
                             modifier = Modifier.fillMaxWidth()
                         )
@@ -97,7 +100,7 @@ fun EmailVerificationScreen(
                         ChirpButton(
                             text = stringResource(Res.string.close),
                             onClick = {
-                                onAction(EmailVerificationAction.OnCloseClick)
+                                onLoginClick.invoke()
                             },
                             modifier = Modifier.fillMaxWidth(),
                             style = ChirpButtonStyle.SECONDARY
@@ -140,6 +143,7 @@ private fun EmailVerificationErrorPreview() {
     ChirpTheme {
         EmailVerificationScreen(
             state = EmailVerificationState(),
+            onLoginClick = {},
             onAction = {}
         )
     }
@@ -153,6 +157,7 @@ private fun EmailVerificationVerifyingPreview() {
             state = EmailVerificationState(
                 isVerifying = true
             ),
+            onLoginClick = {},
             onAction = {}
         )
     }
@@ -166,6 +171,7 @@ private fun EmailVerificationSuccessPreview() {
             state = EmailVerificationState(
                 isVerified = true
             ),
+            onLoginClick = {},
             onAction = {}
         )
     }

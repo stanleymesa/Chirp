@@ -12,6 +12,10 @@ kotlin {
         commonMain {
             dependencies {
                 implementation(libs.kotlin.stdlib)
+                implementation(libs.bundles.koin.common)
+
+                implementation(compose.components.resources)
+                implementation(compose.components.uiToolingPreview)
 
                 implementation(projects.core.domain)
                 implementation(projects.core.designsystem)

@@ -6,9 +6,11 @@ import androidx.navigation.compose.composable
 import androidx.navigation.navDeepLink
 import androidx.navigation.navigation
 import com.stanleymesa.auth.presentation.email_verification.EmailVerificationRoot
+import com.stanleymesa.auth.presentation.forgot_password.ForgotPasswordRoot
 import com.stanleymesa.auth.presentation.login.LoginRoot
 import com.stanleymesa.auth.presentation.register.RegisterRoot
 import com.stanleymesa.auth.presentation.register_success.RegisterSuccessRoot
+import com.stanleymesa.auth.presentation.reset_password.ResetPasswordRoot
 
 fun NavGraphBuilder.authGraph(
     navController: NavController,
@@ -25,8 +27,8 @@ fun NavGraphBuilder.authGraph(
                 },
                 onCreateAccountClick = {
                     navController.navigate(AuthGraphRoutes.Register) {
-                        restoreState = true
                         launchSingleTop = true
+                        restoreState = true
                     }
                 }
             )
@@ -39,7 +41,7 @@ fun NavGraphBuilder.authGraph(
                 },
                 onLoginClick = {
                     navController.navigate(AuthGraphRoutes.Login) {
-                        popUpTo(AuthGraphRoutes.Register) {
+                        popUpTo<AuthGraphRoutes.Register> {
                             inclusive = true
                             saveState = true
                         }
@@ -64,7 +66,32 @@ fun NavGraphBuilder.authGraph(
                 },
             )
         ) {
-            EmailVerificationRoot()
+            EmailVerificationRoot(
+                onLoginClick = {
+                    navController.navigate(AuthGraphRoutes.Login) {
+                        popUpTo<AuthGraphRoutes.Graph> {
+                            inclusive = true
+                        }
+                    }
+                }
+            )
+        }
+
+        composable<AuthGraphRoutes.ForgotPassword> {
+            ForgotPasswordRoot()
+        }
+
+        composable<AuthGraphRoutes.ResetPassword>(
+            deepLinks = listOf(
+                navDeepLink {
+                    this.uriPattern = "https://chirp.pl-coding.com/api/auth/reset-password?token={token}"
+                },
+                navDeepLink {
+                    this.uriPattern = "chirp://chirp.pl-coding.com/api/auth/reset-password?token={token}"
+                },
+            )
+        ) {
+            ResetPasswordRoot()
         }
     }
 }

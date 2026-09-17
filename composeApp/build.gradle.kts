@@ -9,6 +9,8 @@ kotlin {
             implementation(compose.preview)
             implementation(libs.androidx.activity.compose)
 
+            implementation(libs.core.splashscreen)
+
             implementation(libs.koin.android)
         }
         commonMain.dependencies {
@@ -24,6 +26,8 @@ kotlin {
             implementation(projects.feature.chat.domain)
             implementation(projects.feature.chat.presentation)
             implementation(projects.feature.chat.database)
+
+            implementation(libs.bundles.koin.common)
 
             implementation(libs.jetbrains.compose.navigation)
 
