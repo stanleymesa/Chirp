@@ -11,7 +11,7 @@ import com.stanleymesa.chat.presentation.navigation.chatGraph
 @Composable
 fun NavigationRoot(
     navController: NavHostController,
-    startDestination: Any,
+    startDestination: Any
 ) {
     NavHost(
         navController = navController,
@@ -20,14 +20,13 @@ fun NavigationRoot(
         authGraph(
             navController = navController,
             onLoginSuccess = {
-                navController.navigate(ChatGraphRoutes.ChatList) {
-                    popUpTo<AuthGraphRoutes.Graph> {
+                navController.navigate(ChatGraphRoutes.Graph) {
+                    popUpTo(AuthGraphRoutes.Graph) {
                         inclusive = true
                     }
                 }
             }
         )
-
         chatGraph(
             navController = navController
         )

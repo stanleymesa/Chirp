@@ -1,0 +1,7 @@
+package com.stanleymesa.chat.presentation.create_chat
+
+import com.stanleymesa.chat.domain.models.Chat
+
+sealed interface CreateChatEvent {
+    data class OnChatCreated(val chat: Chat): CreateChatEvent
+}
